@@ -28,7 +28,7 @@ Date: 2026-09-26 · Watch: Apple Watch Series 9 (arm64), watchOS __ · SDK fork:
 |---|---|---|---|
 | 1 | Server screen shows `matrix.org`; Continue shows **Sign in with password** only (matrix.org has no QR sign-in). | | |
 | 2 | Password sign-in works; a wrong password shows 'Wrong username or password.' and keeps the username. | | |
-| 3 | Verify: Start, then accept on the iPhone. The 7 emojis match on both devices, They match gives Verified, and older encrypted DM history decrypts. Also: Not now opens chats, and Settings shows *Verify this watch* until verified. | | |
+| 3 | Verify: Start, then accept in any Element client on another device. The 7 emojis match on both devices, They match gives Verified, and older encrypted DM history decrypts. Also: Not now opens chats, and Settings shows *Verify this watch* until verified. | | |
 | 4 | Chats list shows DMs + groups with previews and unread dots; no spaces | | |
 | 5 | Encrypted DM history decrypts; scrolling up loads older messages | | |
 | 6 | Dictated reply sent with the phone off arrives on another client | | |
