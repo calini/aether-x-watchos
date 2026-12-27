@@ -30,6 +30,10 @@ final class SettingsScreenViewModel: SettingsScreenViewModelType, SettingsScreen
             let displayName = await clientProxy.loadDisplayName()
             self?.state.displayName = displayName
         }
+        Task { [weak self] in
+            let avatarURL = await clientProxy.loadAvatarURL()
+            self?.state.avatarURL = avatarURL
+        }
     }
 
     override func process(viewAction: SettingsScreenViewAction) {

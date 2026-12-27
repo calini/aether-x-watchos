@@ -75,4 +75,8 @@ enum RoomSummaryPreview {
     static func displayName(from profile: ProfileDetails) -> String? {
         if case .ready(let displayName, _, _, _, _) = profile { displayName } else { nil }
     }
+
+    static func avatarURL(from profile: ProfileDetails) -> URL? {
+        if case .ready(_, _, let avatarURL, _, _) = profile { avatarURL.flatMap(URL.init(string:)) } else { nil }
+    }
 }

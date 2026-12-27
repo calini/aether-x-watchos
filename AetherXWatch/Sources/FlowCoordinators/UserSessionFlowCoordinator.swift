@@ -31,8 +31,9 @@ final class UserSessionFlowCoordinator: CoordinatorProtocol {
     private let showsVerificationOnStart: Bool
     private let chatsCoordinator: ChatsScreenCoordinator
     private let navigation = Navigation()
-    /// One per session, so its cache outlives each chat.
+    /// One of each per session, so their caches outlive each chat.
     private let mapSnapshotLoader = MapSnapshotLoader()
+    private let avatarImageLoader: AvatarImageLoader
     private let actionsSubject = PassthroughSubject<UserSessionFlowCoordinatorAction, Never>()
     private var childCoordinators: [UserSessionRoute: CoordinatorProtocol] = [:]
     /// Names the room a live share runs in, when asking to replace it from another chat.
@@ -60,6 +61,7 @@ final class UserSessionFlowCoordinator: CoordinatorProtocol {
         self.locationServices = locationServices
         self.voiceMessageServices = voiceMessageServices
         self.showsVerificationOnStart = showsVerificationOnStart
+        avatarImageLoader = AvatarImageLoader(clientProxy: clientProxy)
         chatsCoordinator = ChatsScreenCoordinator(clientProxy: clientProxy)
     }
 
@@ -98,7 +100,8 @@ final class UserSessionFlowCoordinator: CoordinatorProtocol {
             }, loadContent: { source in
                 await clientProxy.loadMediaContent(for: source)
             }))
-            .environment(\.mapSnapshotLoader, mapSnapshotLoader))
+            .environment(\.mapSnapshotLoader, mapSnapshotLoader)
+            .environment(\.avatarImageLoader, avatarImageLoader))
     }
 
     /// The controller is fetched when the user taps Start: right after a password sign-in it isn't

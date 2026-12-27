@@ -5,18 +5,17 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
-import MatrixRustSDK
 import SwiftUI
 
-/// Initials in a coloured circle, replaced by the thumbnail once it loads.
+/// Initials in a coloured circle, replaced by the profile picture once it loads.
 struct AvatarView: View {
     let name: String
     let mxcURL: URL?
     let size: CGFloat
 
-    @Environment(\.mediaLoader) private var mediaLoader
-    @Environment(\.displayScale) private var displayScale
-    @State private var image: UIImage?
+    @Environment(\.avatarImageLoader) private var avatarImageLoader
+    /// Kept with its URL, so a changed or removed picture never shows the old one.
+    @State private var loaded: (url: URL, image: UIImage)?
 
     var body: some View {
         ZStack {
@@ -37,11 +36,14 @@ struct AvatarView: View {
         return letters.isEmpty ? "#" : String(letters).uppercased()
     }
 
+    private var image: UIImage? {
+        guard let mxcURL else { return nil }
+        return loaded?.url == mxcURL ? loaded?.image : avatarImageLoader?.cachedImage(for: mxcURL)
+    }
+
     private func loadImage() async {
-        guard let mxcURL, let source = try? MediaSource.fromUrl(url: mxcURL.absoluteString) else { return }
-        let pixels = Int(size * displayScale)
-        if let data = await mediaLoader.loadThumbnail(MediaSourceProxy(source: source), pixels, pixels) {
-            image = UIImage(data: data)
-        }
+        guard let mxcURL, loaded?.url != mxcURL,
+              let image = await avatarImageLoader?.image(for: mxcURL), !Task.isCancelled else { return }
+        loaded = (mxcURL, image)
     }
 }

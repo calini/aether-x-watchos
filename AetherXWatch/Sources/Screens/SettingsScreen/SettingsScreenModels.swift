@@ -5,6 +5,8 @@
 // Please see LICENSE files in the repository root for full details.
 //
 
+import Foundation
+
 enum SettingsScreenViewModelAction {
     case verifySession
     case signOut
@@ -13,6 +15,7 @@ enum SettingsScreenViewModelAction {
 struct SettingsScreenViewState: BindableState {
     let userID: String
     var displayName: String?
+    var avatarURL: URL?
     var verification: SessionVerification = .unknown
     var audioSupport: AudioSupport = .unchecked
     var bindings = SettingsScreenBindings()

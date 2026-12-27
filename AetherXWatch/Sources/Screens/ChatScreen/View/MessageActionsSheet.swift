@@ -66,7 +66,7 @@ struct MessageActionsSheet_Previews: PreviewProvider {
     }
 
     static func makeItem(canBeRepliedTo: Bool) -> EventItem {
-        EventItem(itemID: .eventId(eventId: "$1"), eventID: "$1", senderID: "@bob:x", senderName: "Bob", isOwn: false, date: .now,
+        EventItem(itemID: .eventId(eventId: "$1"), eventID: "$1", senderID: "@bob:x", senderName: "Bob", senderAvatarURL: nil, isOwn: false, date: .now,
                   body: .text(AttributedString("Are we still on for Saturday?")), replyTo: nil, reactions: [],
                   isEdited: false, sendState: .sent, canBeRepliedTo: canBeRepliedTo)
     }

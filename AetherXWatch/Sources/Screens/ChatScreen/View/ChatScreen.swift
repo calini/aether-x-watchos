@@ -283,7 +283,7 @@ struct ChatScreen_Previews: PreviewProvider {
     static func makeItem(_ id: String, _ text: String, own: Bool, body: TimelineItemBody? = nil,
                           reactions: [ReactionSummary] = [], sendState: SendState = .sent) -> TimelineItem {
         TimelineItem(id: id, kind: .event(EventItem(itemID: .eventId(eventId: "$\(id)"), eventID: "$\(id)", senderID: own ? "@me:x" : "@bob:x",
-                                                     senderName: own ? "Me" : "Bob", isOwn: own, date: .now,
+                                                     senderName: own ? "Me" : "Bob", senderAvatarURL: nil, isOwn: own, date: .now,
                                                      body: body ?? .text(MessageFormatter.attributedString(from: text, formatted: .init(format: .html, body: text))),
                                                      replyTo: nil, reactions: reactions, isEdited: false, sendState: sendState, canBeRepliedTo: true)))
     }

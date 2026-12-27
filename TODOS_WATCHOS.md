@@ -120,6 +120,12 @@ Follow-ups:
 - [ ] Tests: two 50 ms negative-assertion sleeps; the clear-cache-during-decode race is untested; a stray blank line in `VoiceMessagePreviewPlayerTests`.
 - [ ] Cleanups: the `onChunkRead` parameter; the audio-support model isn't DEBUG-gated; the voice emoji is built at two call sites; `TimelineProxy` re-reads the size; the writer clamps granules instead of asserting.
 
+### Profile pictures
+
+- [ ] A sender in older history whose profile hasn't synced shows as a user ID with initials. `Timeline.fetchMembers()` would fix it, but it downloads the room's whole member list; measure the cost in big rooms first.
+- [ ] A picture that fails to load (e.g. offline) is only retried when its row reappears.
+- [ ] Changing your own picture from the watch (`Client.uploadAvatar`).
+
 ### UI polish
 
 - [ ] The Verify sheet content goes blank while it animates away.

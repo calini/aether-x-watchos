@@ -45,6 +45,13 @@ struct RoomSummaryPreviewTests {
     }
 
     @Test
+    func avatarComesFromAReadyProfile() {
+        #expect(RoomSummaryPreview.avatarURL(from: profile("Bob", avatarURL: "mxc://example.org/bob")) == URL(string: "mxc://example.org/bob"))
+        #expect(RoomSummaryPreview.avatarURL(from: profile("Bob")) == nil)
+        #expect(RoomSummaryPreview.avatarURL(from: .pending) == nil)
+    }
+
+    @Test
     func dateComesFromTheTimestamp() {
         #expect(RoomSummaryPreview.date(for: remoteLatestEvent(textContent("x"), timestamp: 1_700_000_000_000)) == Date(timeIntervalSince1970: 1_700_000_000))
         #expect(RoomSummaryPreview.date(for: .none) == nil)

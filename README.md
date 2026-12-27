@@ -56,6 +56,7 @@ A deliberately small feature set, chosen for a wrist:
 - **Sign in:** pick a server (matrix.org by default), then sign in with a password, or with a QR code from Element X on a server that supports QR login.
 - **Verify the watch:** compare emojis with another device, so encrypted history decrypts.
 - **Chats:** direct messages and groups, with previews and unread markers. No Spaces.
+- **Profile pictures:** in the chats list, next to senders in groups, and your own in Settings.
 - **Messages:**
   - read and send (dictation, the watch keyboard or the iPhone keyboard), reply and react;
   - pick quick reactions or any emoji;

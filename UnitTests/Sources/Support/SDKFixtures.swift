@@ -23,8 +23,8 @@ func msgLike(_ kind: MsgLikeKind) -> TimelineItemContent {
     .msgLike(content: MsgLikeContent(kind: kind, inReplyTo: nil, threadRoot: nil, threadSummary: nil))
 }
 
-func profile(_ name: String?) -> ProfileDetails {
-    .ready(displayName: name, displayNameAmbiguous: false, avatarUrl: nil, status: nil, call: nil)
+func profile(_ name: String?, avatarURL: String? = nil) -> ProfileDetails {
+    .ready(displayName: name, displayNameAmbiguous: false, avatarUrl: avatarURL, status: nil, call: nil)
 }
 
 func remoteLatestEvent(_ content: TimelineItemContent,

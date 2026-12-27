@@ -43,6 +43,7 @@ struct Setup {
         clientProxy.ownBeaconInfoPublisher = Empty().eraseToAnyPublisher()
         clientProxy.userID = "@me:example.org"
         clientProxy.loadDisplayNameReturnValue = "Me"
+        clientProxy.loadAvatarURLReturnValue = URL(string: "mxc://example.org/me")
         locationProvider.authorization = .authorized
         locationProvider.authorizationPublisher = Just(.authorized).eraseToAnyPublisher()
         liveLocationService.state = .idle
@@ -88,6 +89,7 @@ extension EventItem {
                   eventID: eventID,
                   senderID: "@bob:example.org",
                   senderName: "Bob",
+                  senderAvatarURL: nil,
                   isOwn: isOwn,
                   date: Date(timeIntervalSince1970: 1_700_000_000),
                   body: body,

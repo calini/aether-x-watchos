@@ -35,6 +35,7 @@ struct EventItem: Equatable {
     let eventID: String?
     let senderID: String
     let senderName: String
+    let senderAvatarURL: URL?
     let isOwn: Bool
     let date: Date
     let body: TimelineItemBody

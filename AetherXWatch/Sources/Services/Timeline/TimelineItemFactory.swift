@@ -128,6 +128,7 @@ enum TimelineItemFactory {
                           eventID: eventID,
                           senderID: event.sender,
                           senderName: RoomSummaryPreview.displayName(from: event.senderProfile) ?? event.sender,
+                          senderAvatarURL: RoomSummaryPreview.avatarURL(from: event.senderProfile),
                           isOwn: event.isOwn,
                           date: Date(timeIntervalSince1970: TimeInterval(event.timestamp) / 1000),
                           body: body,

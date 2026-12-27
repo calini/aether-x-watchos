@@ -7,6 +7,7 @@
 
 import Combine
 @testable import AetherXWatch
+import Foundation
 import Testing
 
 @Suite
@@ -18,6 +19,7 @@ struct SettingsScreenViewModelTests {
         let viewModel = SettingsScreenViewModel(clientProxy: setup.clientProxy)
 
         try await waitUntil { viewModel.context.viewState.displayName == "Me" }
+        try await waitUntil { viewModel.context.viewState.avatarURL == URL(string: "mxc://example.org/me") }
         #expect(viewModel.context.viewState.userID == "@me:example.org")
         #expect(viewModel.context.viewState.verification == .unverified)
     }

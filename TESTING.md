@@ -74,6 +74,15 @@ Microphone permission: the first recording asks for it. If it was declined, turn
 | V14 | Tap ✕ while recording: the sheet closes and nothing is sent (and no recording is left playing or recording). | | |
 | V15 | Long-press a playing voice message: note whether playback stops when the actions open. | | |
 
+## Profile pictures
+
+| # | Check | Result | Notes |
+|---|---|---|---|
+| P1 | Chats list: a DM shows the other person's picture, a group shows the group's own picture, and chats without one show initials. | | |
+| P2 | In a group, each sender's picture shows next to their name; scrolling back and forth doesn't flash initials. | | |
+| P3 | Settings shows your own picture. | | |
+| P4 | Change or remove a picture on another client: the watch follows (your own: reopen Settings). | | |
+
 ## Transport audit
 
 - [ ] Console (Xcode → Devices → Open Console, filter `io.ilie.aetherx.watch`) shows no `127.0.0.1:9` / proxy connection errors during the session.

@@ -577,6 +577,34 @@ nonisolated class ClientProxyMock: ClientProxyProtocol, @unchecked Sendable {
             return loadDisplayNameReturnValue
         }
     }
+    //MARK: - loadAvatarURL
+
+    private let loadAvatarURLCallsCountLock = NSLock()
+    private nonisolated(unsafe) var loadAvatarURLUnderlyingCallsCount = 0
+    var loadAvatarURLCallsCount: Int {
+        get { loadAvatarURLCallsCountLock.withLock { loadAvatarURLUnderlyingCallsCount } }
+        set { loadAvatarURLCallsCountLock.withLock { loadAvatarURLUnderlyingCallsCount = newValue } }
+    }
+    var loadAvatarURLCalled: Bool {
+        return loadAvatarURLCallsCount > 0
+    }
+
+    private let loadAvatarURLReturnValueLock = NSLock()
+    private nonisolated(unsafe) var loadAvatarURLUnderlyingReturnValue: URL?
+    var loadAvatarURLReturnValue: URL? {
+        get { loadAvatarURLReturnValueLock.withLock { loadAvatarURLUnderlyingReturnValue } }
+        set { loadAvatarURLReturnValueLock.withLock { loadAvatarURLUnderlyingReturnValue = newValue } }
+    }
+    nonisolated(unsafe) var loadAvatarURLClosure: (() async -> URL?)?
+
+    @concurrent func loadAvatarURL() async -> URL? {
+        loadAvatarURLCallsCountLock.withLock { loadAvatarURLUnderlyingCallsCount += 1 }
+        if let loadAvatarURLClosure = loadAvatarURLClosure {
+            return await loadAvatarURLClosure()
+        } else {
+            return loadAvatarURLReturnValue
+        }
+    }
     //MARK: - loadThumbnail
 
     private let loadThumbnailForWidthHeightCallsCountLock = NSLock()

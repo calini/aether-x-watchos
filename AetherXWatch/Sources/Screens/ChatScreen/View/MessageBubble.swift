@@ -24,7 +24,10 @@ struct MessageBubble: View {
     var body: some View {
         VStack(alignment: item.isOwn ? .trailing : .leading, spacing: 2) {
             if showsSenderName, !item.isOwn {
-                Text(item.senderName).font(.caption2).foregroundStyle(Color.compound.textSecondary)
+                HStack(spacing: 4) {
+                    AvatarView(name: item.senderName, mxcURL: item.senderAvatarURL, size: 18)
+                    Text(item.senderName).font(.caption2).foregroundStyle(Color.compound.textSecondary)
+                }
             }
             bubble
                 .onLongPressGesture(perform: onLongPress)

@@ -77,6 +77,7 @@ protocol ClientProxyProtocol: AnyObject, Sendable {
     func startSync() async
     func stopSync() async
     func loadDisplayName() async -> String?
+    func loadAvatarURL() async -> URL?
     func loadThumbnail(for source: MediaSourceProxy, width: Int, height: Int) async -> Data?
     func loadMediaContent(for source: MediaSourceProxy) async -> Data?
     func timelineProxy(for roomID: String) async -> TimelineProxyProtocol?

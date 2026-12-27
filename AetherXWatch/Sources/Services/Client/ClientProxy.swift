@@ -113,6 +113,18 @@ final class ClientProxy: ClientProxyProtocol {
         try? await client.displayName()
     }
 
+    /// Falls back to the last known picture when the server can't be reached.
+    func loadAvatarURL() async -> URL? {
+        let avatarURL: String?
+        do {
+            avatarURL = try await client.avatarUrl()
+        } catch {
+            MXLog.error("Failed loading the own avatar URL: \(type(of: error))")
+            avatarURL = try? await client.cachedAvatarUrl()
+        }
+        return avatarURL.flatMap(URL.init(string:))
+    }
+
     func loadThumbnail(for source: MediaSourceProxy, width: Int, height: Int) async -> Data? {
         do {
             return try await client.getMediaThumbnail(mediaSource: source.source, width: UInt64(width), height: UInt64(height))

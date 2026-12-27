@@ -13,9 +13,12 @@ struct SettingsScreen: View {
     var body: some View {
         List {
             Section {
-                VStack(alignment: .leading) {
-                    Text(context.viewState.displayName ?? context.viewState.userID).font(.headline)
-                    Text(context.viewState.userID).font(.footnote).foregroundStyle(Color.compound.textSecondary)
+                HStack(spacing: 8) {
+                    AvatarView(name: context.viewState.displayName ?? context.viewState.userID, mxcURL: context.viewState.avatarURL, size: 44)
+                    VStack(alignment: .leading) {
+                        Text(context.viewState.displayName ?? context.viewState.userID).font(.headline)
+                        Text(context.viewState.userID).font(.footnote).foregroundStyle(Color.compound.textSecondary)
+                    }
                 }
                 Label(verificationText, systemImage: context.viewState.verification == .verified ? "checkmark.shield" : "exclamationmark.shield")
                 if context.viewState.canVerify {
